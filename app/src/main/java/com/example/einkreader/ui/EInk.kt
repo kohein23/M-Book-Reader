@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import com.example.einkreader.data.Prefs
 
 object EInk {
@@ -25,9 +26,15 @@ object EInkFlash {
     private val handler = Handler(Looper.getMainLooper())
 
     fun flash(a: Activity) {
-        if (!Prefs.flash(a) || a.isFinishing) return
-        val root = a.window.decorView as? ViewGroup ?: return
-        val v = View(a).apply {
+        if (a.isFinishing) return
+        flash(a.window, a)
+    }
+
+    /** Works for dialog windows too. */
+    fun flash(w: Window, c: Context) {
+        if (!Prefs.flash(c)) return
+        val root = w.decorView as? ViewGroup ?: return
+        val v = View(c).apply {
             setBackgroundColor(Color.BLACK)
             isClickable = true
         }

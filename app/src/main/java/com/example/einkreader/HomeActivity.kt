@@ -5,13 +5,13 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.Toast
 import com.example.einkreader.data.Battery
 import com.example.einkreader.data.Book
 import com.example.einkreader.data.Library
 import com.example.einkreader.data.Prefs
 import com.example.einkreader.databinding.ActivityHomeBinding
 import com.example.einkreader.ui.Dialogs
+import com.example.einkreader.ui.EInkToast
 
 class HomeActivity : BaseActivity() {
     private lateinit var b: ActivityHomeBinding
@@ -32,7 +32,7 @@ class HomeActivity : BaseActivity() {
 
         b.card.setOnClickListener {
             val cur = currentBook()
-            if (cur == null) Toast.makeText(this, "No book yet — tap Open File", Toast.LENGTH_SHORT).show()
+            if (cur == null) EInkToast.show(this, "No book yet — tap Open File")
             else openBook(cur)
         }
         b.btnShelf.setOnClickListener { startActivity(Intent(this, BookshelfActivity::class.java)) }
@@ -60,6 +60,8 @@ class HomeActivity : BaseActivity() {
         handler.removeCallbacks(tick)
         super.onPause()
     }
+
+    override fun maxContentWidthDp() = 760
 
     override fun onLibraryChanged() = refresh()
     override fun onSettingsChanged() = refresh()

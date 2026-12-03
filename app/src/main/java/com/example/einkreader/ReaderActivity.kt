@@ -60,6 +60,9 @@ class ReaderActivity : BaseActivity() {
         b = ActivityReaderBinding.inflate(layoutInflater)
         setContentView(b.root)
 
+        // Wider margins on tablets so lines stay a comfortable length.
+        val side = EInk.dp(this, if (resources.configuration.smallestScreenWidthDp >= 600) 56f else 26f)
+        b.pageView.setPadding(side, EInk.dp(this, 22f), side, EInk.dp(this, 12f))
         b.pageView.onSized = { w, h -> viewW = w; viewH = h; paginate() }
         b.pageView.onTap = { zone ->
             when (zone) {
@@ -69,6 +72,8 @@ class ReaderActivity : BaseActivity() {
             }
         }
     }
+
+    override fun maxContentWidthDp() = 820
 
     override fun onResume() {
         super.onResume()

@@ -2,7 +2,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/paper"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -27,7 +26,7 @@
         android:layout_marginBottom="12dp"
         android:layout_weight="1">
 
-        <ListView
+        <com.example.einkreader.ui.EInkListView
             android:id="@+id/list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

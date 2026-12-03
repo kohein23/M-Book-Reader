@@ -45,6 +45,8 @@ class BookshelfActivity : BaseActivity() {
         reload()
     }
 
+    override fun maxContentWidthDp() = 760
+
     override fun onLibraryChanged() = reload()
 
     private fun open(book: Book) {

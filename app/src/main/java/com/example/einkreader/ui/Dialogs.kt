@@ -41,7 +41,7 @@ object Dialogs {
         val box = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(a, 18f), dp(a, 16f), dp(a, 18f), dp(a, 18f))
-            background = ContextCompat.getDrawable(a, R.drawable.bg_box)
+            background = ContextCompat.getDrawable(a, R.drawable.bg_box_solid)
         }
         box.addView(TextView(a).apply {
             text = title.uppercase()
@@ -53,11 +53,19 @@ object Dialogs {
         val d = AlertDialog.Builder(a).setView(box).create()
         build(box) { d.dismiss() }
         d.show()
+        d.window?.let { w ->
+            if (Prefs.immersive(a)) {
+                val c = androidx.core.view.WindowCompat.getInsetsController(w, w.decorView)
+                c.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                c.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+            }
+        }
+        d.window?.let { EInkFlash.flash(it, a) }
         d.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             setDimAmount(0f)
             setWindowAnimations(0)
-            setLayout((a.resources.displayMetrics.widthPixels * 0.88f).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
+            setLayout(minOf((a.resources.displayMetrics.widthPixels * 0.88f).toInt(), dp(a, 480f)), ViewGroup.LayoutParams.WRAP_CONTENT)
         }
     }
 
@@ -90,7 +98,8 @@ object Dialogs {
                 gravity = Gravity.CENTER
                 textSize = 18f
                 setTextColor(EInk.INK)
-                background = ContextCompat.getDrawable(a, R.drawable.bg_box)
+                isCursorVisible = false
+                background = ContextCompat.getDrawable(a, R.drawable.bg_box_solid)
                 setPadding(dp(a, 12f), dp(a, 10f), dp(a, 12f), dp(a, 10f))
             }
             box.addView(et, rowLp(a, 12))

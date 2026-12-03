@@ -1,10 +1,16 @@
 package com.example.einkreader
 
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.FrameLayout
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -12,6 +18,8 @@ import com.example.einkreader.data.Library
 import com.example.einkreader.data.Prefs
 import com.example.einkreader.ui.EInk
 import com.example.einkreader.ui.EInkFlash
+import com.example.einkreader.ui.EInkToast
+import com.example.einkreader.ui.PaperDrawable
 
 /** Shared behaviour: Paper/Amber theme, E-Ink flash on screen switch, immersive mode, file import. */
 abstract class BaseActivity : AppCompatActivity() {
@@ -23,6 +31,32 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(if (Prefs.warm(this)) R.style.Theme_EInk_Warm else R.style.Theme_EInk_Paper)
         super.onCreate(savedInstanceState)
+        // Draw edge-to-edge, including behind the camera cutout / notch.
+        window.setBackgroundDrawable(PaperDrawable(this))
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        if (Build.VERSION.SDK_INT >= 28) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = lp
+        }
+    }
+
+    /** Max width of the content column. On tablets the column is centred on the paper. */
+    protected open fun maxContentWidthDp(): Int = 640
+
+    /** Wraps every screen so content stays clear of the notch / any visible system bars. */
+    override fun setContentView(view: View) {
+        val container = FrameLayout(this)
+        container.background = PaperDrawable(this)
+        val maxPx = EInk.dp(this, maxContentWidthDp().toFloat())
+        val w = if (resources.displayMetrics.widthPixels > maxPx) maxPx else ViewGroup.LayoutParams.MATCH_PARENT
+        container.addView(view, FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL))
+        ViewCompat.setOnApplyWindowInsetsListener(container) { v, insets ->
+            val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(i.left, i.top, i.right, i.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+        super.setContentView(container)
     }
 
     override fun onResume() {
@@ -70,17 +104,17 @@ abstract class BaseActivity : AppCompatActivity() {
     open fun onSettingsChanged() {}
 
     private fun importUri(uri: Uri) {
-        Toast.makeText(this, "Importing…", Toast.LENGTH_SHORT).show()
+        EInkToast.show(this, "Importing…")
         Thread {
             try {
                 val book = Library.importFrom(this, uri)
                 runOnUiThread {
-                    Toast.makeText(this, "Added: ${book.title}", Toast.LENGTH_SHORT).show()
+                    EInkToast.show(this, "Added: ${book.title}")
                     onLibraryChanged()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Import failed: ${e.message}", Toast.LENGTH_LONG).show()
+                    EInkToast.show(this, "Import failed: ${e.message}")
                 }
             }
         }.start()

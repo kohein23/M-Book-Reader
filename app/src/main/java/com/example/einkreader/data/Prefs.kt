@@ -11,13 +11,14 @@ object Prefs {
     fun warm(c: Context) = prefs(c).getBoolean("warm", false)
     fun setWarm(c: Context, v: Boolean) = prefs(c).edit().putBoolean("warm", v).apply()
 
-    fun immersive(c: Context) = prefs(c).getBoolean("immersive", false)
+    fun immersive(c: Context) = prefs(c).getBoolean("immersive", true)
     fun setImmersive(c: Context, v: Boolean) = prefs(c).edit().putBoolean("immersive", v).apply()
 
     fun flash(c: Context) = prefs(c).getBoolean("flash", true)
     fun setFlash(c: Context, v: Boolean) = prefs(c).edit().putBoolean("flash", v).apply()
 
-    fun fontSp(c: Context) = prefs(c).getInt("font_sp", 18)
+    fun fontSp(c: Context) =
+        prefs(c).getInt("font_sp", if (c.resources.configuration.smallestScreenWidthDp >= 600) 22 else 18)
     fun setFontSp(c: Context, v: Int) = prefs(c).edit().putInt("font_sp", v).apply()
 
     fun serif(c: Context) = prefs(c).getBoolean("serif", true)
