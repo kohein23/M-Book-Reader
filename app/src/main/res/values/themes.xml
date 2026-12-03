@@ -1,0 +1,24 @@
+<resources>
+    <!-- No animations, no shadows, no gradients: flat E-Ink look. -->
+    <style name="Base.Theme.EInk" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">?attr/paper</item>
+        <item name="android:colorBackground">?attr/paper</item>
+        <item name="android:textColorPrimary">?attr/ink</item>
+        <item name="android:textColorSecondary">?attr/ink</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowContentTransitions">false</item>
+        <item name="android:fadingEdge">none</item>
+        <item name="android:overScrollMode">never</item>
+    </style>
+
+    <style name="Theme.EInk.Paper" parent="Base.Theme.EInk">
+        <item name="paper">@color/paper</item>
+        <item name="ink">@color/ink</item>
+    </style>
+
+    <!-- Warm Frontlight Mode (amber night light) -->
+    <style name="Theme.EInk.Warm" parent="Base.Theme.EInk">
+        <item name="paper">@color/warm</item>
+        <item name="ink">@color/ink</item>
+    </style>
+</resources>

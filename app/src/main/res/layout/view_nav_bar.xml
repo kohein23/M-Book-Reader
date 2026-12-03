@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/navMenu"
+        style="@style/EInk.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Menu" />
+
+    <TextView
+        android:id="@+id/navBack"
+        style="@style/EInk.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-1.5dp"
+        android:layout_weight="1"
+        android:text="Back" />
+
+    <View
+        android:layout_width="16dp"
+        android:layout_height="1dp" />
+
+    <TextView
+        android:id="@+id/navPrev"
+        style="@style/EInk.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="‹ Prev" />
+
+    <TextView
+        android:id="@+id/navNext"
+        style="@style/EInk.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-1.5dp"
+        android:layout_weight="1"
+        android:text="Next ›" />
+</LinearLayout>

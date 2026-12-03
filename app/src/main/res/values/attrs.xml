@@ -1,0 +1,4 @@
+<resources>
+    <attr name="paper" format="color" />
+    <attr name="ink" format="color" />
+</resources>
